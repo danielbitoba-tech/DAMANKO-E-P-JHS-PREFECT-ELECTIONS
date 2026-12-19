@@ -1,115 +1,46 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-<meta charset="UTF-8">
-<title>Damanko E/P JHS - Prefect Election 2026</title>
+<title>Damanko E/P JHS - Prefect Election</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <style>
-body{font-family:Arial, sans-serif;background:#f0f2f5;margin:0;padding:12px}
+body{font-family:Arial;background:#f0f2f5;margin:0;padding:12px}
 .box{max-width:850px;margin:auto}
-.header{background:#006400;color:white;padding:22px 15px;border-radius:12px;text-align:center}
-.header h1{margin:0;font-size:26px}
-.header p{margin:6px 0;font-size:15px}
-input{width:100%;padding:13px;border-radius:8px;border:1px solid #ccc;box-sizing:border-box;margin:14px 0;font-size:15px}
-table{width:100%;background:white;border-collapse:collapse;border-radius:12px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,0.15)}
+.header{background:#006400;color:white;padding:20px;border-radius:12px;text-align:center}
+.header h1{margin:0;font-size:24px}
+input{width:100%;padding:12px;border-radius:8px;border:1px solid #ccc;box-sizing:border-box;margin:12px 0}
+table{width:100%;background:white;border-collapse:collapse;border-radius:12px;overflow:hidden}
 th{background:#006400;color:white;padding:12px 8px;font-size:12px;text-align:left}
-td{padding:11px 8px;border-bottom:1px solid #eee;font-size:14px;vertical-align:middle}
-tr:last-child td{border-bottom:none}
-button{background:#006400;color:white;border:none;padding:9px 18px;border-radius:20px;font-weight:bold;cursor:pointer;font-size:14px}
-button:disabled{background:gray;cursor:not-allowed}
+td{padding:10px 8px;border-bottom:1px solid #eee;font-size:14px;vertical-align:middle}
+button{background:#006400;color:white;border:none;padding:8px 16px;border-radius:20px;font-weight:bold}
+button:disabled{background:gray}
 .boy{color:#0066cc;font-weight:bold}
 .girl{color:#cc0066;font-weight:bold}
-.result{background:white;padding:16px;border-radius:12px;margin-top:15px;box-shadow:0 2px 8px rgba(0,0,0,0.1)}
-.bar{background:#eee;height:8px;border-radius:10px;margin-top:5px;overflow:hidden}
-.fill{background:#006400;height:100%;width:0%;transition:0.5s}
-.photo{width:55px;height:55px;border-radius:50%;object-fit:cover;border:2px solid #006400;background:#ddd;display:block}
-.footer{text-align:center;font-size:13px;color:#555;margin-top:10px}
+.result{background:white;padding:15px;border-radius:12px;margin-top:15px}
+.bar{background:#eee;height:8px;border-radius:10px;margin-top:5px}
+.fill{background:#006400;height:100%;width:0%}
+.photo{width:55px;height:55px;border-radius:50%;object-fit:cover;border:2px solid #006400}
 </style>
 </head>
 <body>
 <div class="box">
-
-<div class="header">
-<h1>🏫 DAMANKO E/P JHS</h1>
-<p><b>PREFECT ELECTION 2026</b></p>
-<p>🗳️ Vote Wisely - One Student, One Vote</p>
-</div>
-
+<div class="header"><h1>🏫 DAMANKO E/P JHS</h1><p>PREFECT ELECTION 2026</p><p>🗳️ Vote Wisely - One Student, One Vote</p></div>
 <input id="voter" placeholder="Enter Your Name / Class e.g. Daniel Bitoba - JHS 2A">
-
-<table>
-<thead>
-<tr>
-<th>S/N</th>
-<th>IMAGE</th>
-<th>CANDIDATE NAME</th>
-<th>GENDER</th>
-<th>POSITION</th>
-<th>VOTE</th>
-</tr>
-</thead>
-<tbody id="list"></tbody>
-</table>
-
-<div class="result">
-<h3>📊 Live Results</h3>
-<div id="results"></div>
-<button onclick="resetVote()" style="background:red;margin-top:12px">Reset Vote (For Testing Only)</button>
-<p style="font-size:12px;color:gray">Damanko E/P JHS Election Portal • One Student = One Vote</p>
+<table><tr><th>S/N</th><th>IMAGE</th><th>CANDIDATE NAME</th><th>GENDER</th><th>POSITION</th><th>VOTE</th></tr><tbody id="list"></tbody></table>
+<div class="result"><h3>📊 Live Results</h3><div id="results"></div><button onclick="resetVote()" style="background:red;margin-top:10px">Reset (Testing Only)</button><p style="font-size:12px;color:gray">Damanko E/P JHS • © 2026 Daniel Bitoba</p></div>
 </div>
-
-<p class="footer">© 2026 Daniel Bitoba | Damanko E/P JHS</p>
-
-</div>
-
 <script>
-let candidates = [
-  { name: "Candidate 1", gender: "Male", position: "School Prefect", img: "https://i.pravatar.cc/150?img=12", votes: 0 },
-  { name: "Candidate 2", gender: "Male", position: "School Prefect", img: "https://i.pravatar.cc/150?img=13", votes: 0 },
-  { name: "Candidate 3", gender: "Female", position: "School Prefect", img: "https://i.pravatar.cc/150?img=47", votes: 0 },
-  { name: "Candidate 4", gender: "Female", position: "School Prefect", img: "https://i.pravatar.cc/150?img=45", votes: 0 },
-  { name: "Candidate 5", gender: "Male", position: "Compound Prefect", img: "https://i.pravatar.cc/150?img=59", votes: 0 },
-  { name: "Candidate 6", gender: "Female", position: "Compound Prefect", img: "https://i.pravatar.cc/150?img=32", votes: 0 }
+let candidates=[
+{name:"Candidate 1", gender:"Male", position:"School Prefect", img:"https://i.pravatar.cc/150?img=12", votes:0},
+{name:"Candidate 2", gender:"Male", position:"School Prefect", img:"https://i.pravatar.cc/150?img=13", votes:0},
+{name:"Candidate 3", gender:"Female", position:"School Prefect", img:"https://i.pravatar.cc/150?img=47", votes:0},
+{name:"Candidate 4", gender:"Female", position:"School Prefect", img:"https://i.pravatar.cc/150?img=45", votes:0},
+{name:"Candidate 5", gender:"Male", position:"Compound Prefect", img:"https://i.pravatar.cc/150?img=59", votes:0},
+{name:"Candidate 6", gender:"Female", position:"Compound Prefect", img:"https://i.pravatar.cc/150?img=32", votes:0},
 ];
-
-function show() {
-  let list = document.getElementById("list");
-  list.innerHTML = "";
-  let total = candidates.reduce((a, b) => a + b.votes, 0);
-
-  candidates.forEach((c, i) => {
-    let percent = total ? Math.round(c.votes / total * 100) : 0;
-    list.innerHTML += `
-      <tr>
-        <td>${i + 1}</td>
-        <td><img class="photo" src="${c.img}" alt="${c.name}"></td>
-        <td><b>${c.name}</b><br><small>${c.votes} votes (${percent}%)</small><div class="bar"><div class="fill" style="width:${percent}%"></div></div></td>
-        <td class="${c.gender == 'Male' ? 'boy' : 'girl'}">${c.gender}</td>
-        <td>${c.position}</td>
-        <td><button onclick="vote(${i})" ${localStorage.getItem("voted") ? "disabled" : ""}>${localStorage.getItem("voted") ? "Voted ✅" : "VOTE"}</button></td>
-      </tr>
-    `;
-  });
-
-  document.getElementById("results").innerHTML = candidates.map((c, i) => `<p>${i + 1}. <b>${c.name}</b> (${c.position}) - ${c.votes} votes</p>`).join("");
-}
-
-function vote(i) {
-  let voter = document.getElementById("voter").value;
-  if (!voter) { alert("Please enter your name first!"); return; }
-  if (localStorage.getItem("voted")) { alert("You have already voted!"); return; }
-  candidates[i].votes++;
-  localStorage.setItem("voted", "yes");
-  alert("Thank you " + voter + "! You voted for " + candidates[i].name + " - " + candidates[i].position);
-  show();
-}
-
-function resetVote() {
-  localStorage.removeItem("voted");
-  show();
-  alert("Reset done - you can vote again for testing");
-}
-
+function show(){let list=document.getElementById("list");list.innerHTML="";let total=candidates.reduce((a,b)=>a+b.votes,0);candidates.forEach((c,i)=>{list.innerHTML+=`<tr><td>${i+1}</td><td><img class="photo" src="${c.img}"></td><td><b>${c.name}</b><br><small>${c.votes} votes (${total?Math.round(c.votes/total*100):0}%)</small><div class="bar"><div class="fill" style="width:${total?Math.round(c.votes/total*100):0}%"></div></div></td><td class="${c.gender=='Male'?'boy':'girl'}">${c.gender}</td><td>${c.position}</td><td><button onclick="vote(${i})" ${localStorage.getItem("voted")?"disabled":""}>${localStorage.getItem("voted")?"Voted ✅":"VOTE"}</button></td></tr>`;});document.getElementById("results").innerHTML=candidates.map((c,i)=>`<p>${i+1}. <b>${c.name}</b> (${c.position}) - ${c.votes} votes</p>`).join("");}
+function vote(i){let voter=document.getElementById("voter").value;if(!voter){alert("Enter your name first!");return;}if(localStorage.getItem("voted")){alert("You have already voted!");return;}candidates[i].votes++;localStorage.setItem("voted","yes");alert("Thank you "+voter+"! You voted for "+candidates[i].name);show();}
+function resetVote(){localStorage.removeItem("voted");show();}
 show();
 </script>
 </body>
